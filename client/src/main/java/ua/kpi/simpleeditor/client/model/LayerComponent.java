@@ -1,6 +1,7 @@
 package ua.kpi.simpleeditor.client.model;
 
 import ua.kpi.simpleeditor.client.service.ImageProcessor;
+import ua.kpi.simpleeditor.client.service.ImageFilter;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
@@ -44,6 +45,9 @@ public abstract class LayerComponent implements Cloneable {
 
     public abstract boolean crop(Rectangle area,
                                  ImageProcessor processor);
+    // Застосування фільтра
+    public abstract void applyFilter(ImageFilter filter,
+                                     ImageProcessor processor);
 
     public abstract ImageLayer hitTest(int x, int y);
 

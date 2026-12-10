@@ -14,6 +14,7 @@ import ua.kpi.simpleeditor.client.service.OperationValidator;
 import ua.kpi.simpleeditor.client.service.ValidationException;
 import ua.kpi.simpleeditor.common.ImageFormat;
 import ua.kpi.simpleeditor.common.ImageDto;
+import ua.kpi.simpleeditor.client.service.ImageFilter;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -330,6 +331,20 @@ public class ImageEditorFacade {
 
                 selection = null;
             }
+        });
+    }
+
+    // Застосування фільтра
+    public void applyFilter(ImageFilter filter) {
+
+        requireDocument();
+
+        LayerComponent layer = target();
+
+        requireBounds(layer);
+
+        mutate(() -> {
+            layer.applyFilter(filter, processor);
         });
     }
 

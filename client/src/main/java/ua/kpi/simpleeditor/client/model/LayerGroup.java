@@ -1,6 +1,7 @@
 package ua.kpi.simpleeditor.client.model;
 
 import ua.kpi.simpleeditor.client.service.ImageProcessor;
+import ua.kpi.simpleeditor.client.service.ImageFilter;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
@@ -139,6 +140,15 @@ public class LayerGroup extends LayerComponent {
         return !children.isEmpty();
     }
 
+    // Застосування фільтра до групи шарів
+    @Override
+    public void applyFilter(ImageFilter filter,
+                            ImageProcessor processor) {
+
+        for (LayerComponent child : children) {
+            child.applyFilter(filter, processor);
+        }
+    }
     // Пошук шару під курсором
 
     @Override
