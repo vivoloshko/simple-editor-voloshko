@@ -1,6 +1,7 @@
 package ua.kpi.simpleeditor.client.model;
 
 import ua.kpi.simpleeditor.client.service.ImageProcessor;
+import ua.kpi.simpleeditor.client.service.ImageFilter;
 
 import java.awt.AlphaComposite;
 import java.awt.Composite;
@@ -151,6 +152,14 @@ public class ImageLayer extends LayerComponent {
         y = intersection.y - area.y;
 
         return true;
+    }
+
+    // Застосування фільтра до зображення
+    @Override
+    public void applyFilter(ImageFilter filter,
+                            ImageProcessor processor) {
+
+        image = processor.applyFilter(image, filter);
     }
 
     // Вибір шару натисканням миші
